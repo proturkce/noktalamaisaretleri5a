@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bilge Baykuş ile Noktalama Macerası (5. Sınıf - 25 Soru)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-white: #ffffff;
+      --surface-soft: #f8fafc;
+      --text-dark: #1e293b;
+      --text-muted: #64748b;
+      --primary: #0984e3;
+      --primary-light: #e0f2fe;
+      --secondary: #f59e0b;
+      --success: #10b981;
+      --success-bg: #ecfdf5;
+      --danger: #ef4444;
+      --danger-bg: #fef2f2;
+      --border-soft: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-white);
+      color: var(--text-dark);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(9, 132, 227, 0.07) 0%, transparent 28%),
+        radial-gradient(circle at 92% 15%, rgba(245, 158, 11, 0.08) 0%, transparent 25%),
+        radial-gradient(circle at 85% 88%, rgba(16, 185, 129, 0.07) 0%, transparent 28%);
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 840px;
+      background: #ffffff;
+      border: 2px solid var(--border-soft);
+      border-radius: 26px;
+      box-shadow: 0 18px 40px -15px rgba(15, 23, 42, 0.1);
+      padding: 20px 24px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Üst Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed var(--border-soft);
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .badge-grade {
+      background: linear-gradient(135deg, #0984e3, #00b894);
+      color: white;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .brand h1 {
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: var(--text-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: var(--surface-soft);
+      border: 2px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 7px 11px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .icon-btn.muted {
+      color: var(--text-muted);
+      background: #f1f5f9;
+    }
+
+    /* Ekranlar */
+    .screen { display: none; }
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      animation: fadeIn 0.28s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* İlerleme Çubuğu & Seri */
+    .progress-section {
+      margin: 12px 0 10px;
+      flex-shrink: 0;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .streak-pill {
+      background: #fff7ed;
+      color: #ea580c;
+      border: 1.5px solid #fed7aa;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.25s ease;
+    }
+
+    .streak-pill.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0984e3, #00b894, #f59e0b);
+      transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Baykuş Maskot ve Konuşma Balonu */
+    .mascot-stage {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);
+      border: 2px solid #bae6fd;
+      border-radius: 18px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+
+    .owl-wrapper {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #owl-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    @keyframes owlFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes owlHappyJump {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      25% { transform: translateY(-10px) rotate(-5deg) scale(1.06); }
+      50% { transform: translateY(0) rotate(5deg) scale(1.03); }
+      75% { transform: translateY(-6px) rotate(-3deg) scale(1.05); }
+    }
+
+    @keyframes owlSadShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-5px) rotate(-4deg); }
+      40% { transform: translateX(5px) rotate(4deg); }
+      60% { transform: translateX(-4px) rotate(-2deg); }
+      80% { transform: translateX(4px) rotate(2deg); }
+    }
+
+    .owl-idle { animation: owlFloat 3s ease-in-out infinite; }
+    .owl-happy { animation: owlHappyJump 0.75s ease; }
+    .owl-sad { animation: owlSadShake 0.6s ease; }
+
+    .speech-bubble {
+      background: #ffffff;
+      border: 2px solid #7dd3fc;
+      border-radius: 15px;
+      padding: 9px 13px;
+      position: relative;
+      flex: 1;
+      box-shadow: 0 4px 12px rgba(9, 132, 227, 0.06);
+      transition: all 0.25s ease;
+    }
+
+    .speech-bubble::before {
+      content: "";
+      position: absolute;
+      left: -8px;
+      top: 50%;
+      transform: translateY(-50%) rotate(45deg);
+      width: 12px;
+      height: 12px;
+      background: #ffffff;
+      border-left: 2px solid #7dd3fc;
+      border-bottom: 2px solid #7dd3fc;
+    }
+
+    .speech-bubble.correct-bubble {
+      border-color: #6ee7b7;
+      background: var(--success-bg);
+    }
+    .speech-bubble.correct-bubble::before {
+      background: var(--success-bg);
+      border-color: #6ee7b7;
+    }
+
+    .speech-bubble.wrong-bubble {
+      border-color: #fca5a5;
+      background: var(--danger-bg);
+    }
+    .speech-bubble.wrong-bubble::before {
+      background: var(--danger-bg);
+      border-color: #fca5a5;
+    }
+
+    .speech-title {
+      font-weight: 900;
+      font-size: 0.9rem;
+      margin-bottom: 2px;
+      color: var(--primary);
+    }
+    .correct-bubble .speech-title { color: #047857; }
+    .wrong-bubble .speech-title { color: #b91c1c; }
+
+    .speech-text {
+      font-size: 0.88rem;
+      line-height: 1.38;
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    /* Soru Kartı */
+    .question-card {
+      background: #ffffff;
+      border: 2px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 16px 18px;
+      margin-bottom: 10px;
+    }
+
+    .question-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .question-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .question-prompt {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .question-sentence {
+      font-size: 1.18rem;
+      font-weight: 800;
+      line-height: 1.5;
+      color: #0f172a;
+      background: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border-left: 5px solid var(--primary);
+      letter-spacing: 0.5px;
+    }
+
+    /* Seçenekler */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .option-btn {
+      background: #ffffff;
+      border: 2px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 11px 13px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.94rem;
+      line-height: 1.3;
+      font-weight: 800;
+      color: var(--text-dark);
+      transition: all 0.16s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(9, 132, 227, 0.12);
+    }
+
+    .option-btn[data-index="0"]:hover:not(:disabled) { border-color: #0984e3; background: #e0f2fe; }
+    .option-btn[data-index="1"]:hover:not(:disabled) { border-color: #00b894; background: #ecfdf5; }
+    .option-btn[data-index="2"]:hover:not(:disabled) { border-color: #f59e0b; background: #fffbeb; }
+    .option-btn[data-index="3"]:hover:not(:disabled) { border-color: #ef4444; background: #fef2f2; }
+
+    .option-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+      color: white;
+    }
+
+    .option-btn[data-index="0"] .option-letter { background: #0984e3; }
+    .option-btn[data-index="1"] .option-letter { background: #00b894; }
+    .option-btn[data-index="2"] .option-letter { background: #f59e0b; }
+    .option-btn[data-index="3"] .option-letter { background: #ef4444; }
+
+    .option-btn.correct {
+      background: var(--success-bg) !important;
+      border-color: var(--success) !important;
+      color: #065f46;
+    }
+    .option-btn.correct .option-letter { background: var(--success); }
+
+    .option-btn.wrong {
+      background: var(--danger-bg) !important;
+      border-color: var(--danger) !important;
+      color: #991b1b;
+    }
+    .option-btn.wrong .option-letter { background: var(--danger); }
+
+    .option-btn:disabled {
+      cursor: default;
+      opacity: 0.9;
+    }
+
+    /* Sabit Alt Geçiş Alanı */
+    .action-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      margin-top: auto;
+      padding-top: 6px;
+      min-height: 50px;
+      position: sticky;
+      bottom: 4px;
+      z-index: 20;
+    }
+
+    .wait-hint {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: #f8fafc;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1.5px dashed var(--border-soft);
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, #0984e3, #0070c0);
+      color: white;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 24px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px -6px rgba(9, 132, 227, 0.55);
+      transition: all 0.2s ease;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -6px rgba(9, 132, 227, 0.65);
+    }
+
+    .secondary-btn {
+      background: #ffffff;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 11px 20px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .secondary-btn:hover {
+      background: var(--primary-light);
+    }
+
+    /* Giriş & Sonuç Ekranları */
+    .start-hero {
+      text-align: center;
+      padding: 16px 8px;
+      margin: auto 0;
+    }
+
+    .start-hero h2 {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #0f172a;
+      margin: 10px 0 8px;
+    }
+
+    .start-hero p {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 580px;
+      margin: 0 auto 20px;
+      line-height: 1.5;
+      font-weight: 600;
+    }
+
+    .punctuation-pills {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .p-pill {
+      padding: 8px 15px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .p-pill.comma { background: #ecfdf5; color: #047857; border: 2px solid #a7f3d0; }
+    .p-pill.colon { background: #e0f2fe; color: #0369a1; border: 2px solid #bae6fd; }
+    .p-pill.question { background: #fffbeb; color: #b45309; border: 2px solid #fde68a; }
+
+    .result-box {
+      text-align: center;
+      padding: 12px 6px;
+      margin: auto 0;
+    }
+
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 12px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0984e3, #00b894);
+      color: white;
+      box-shadow: 0 12px 28px rgba(9, 132, 227, 0.3);
+    }
+
+    .score-circle .big { font-size: 1.95rem; font-weight: 900; line-height: 1; }
+    .score-circle .small { font-size: 0.84rem; font-weight: 700; opacity: 0.9; margin-top: 2px; }
+
+    .result-stats {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 14px 0 20px;
+    }
+
+    .stat-chip {
+      background: var(--surface-soft);
+      border: 2px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Kural Kartı Modalı */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 22px;
+      max-width: 600px;
+      width: 100%;
+      padding: 20px;
+      max-height: 85dvh;
+      overflow-y: auto;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .rule-item {
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border: 2px solid;
+    }
+
+    .rule-item h4 { font-size: 1rem; margin-bottom: 5px; font-weight: 900; }
+    .rule-item ul { padding-left: 18px; font-size: 0.88rem; line-height: 1.45; font-weight: 600; }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    /* MOBİL UYUM */
+    @media (max-width: 680px) {
+      body {
+        padding: 6px;
+        justify-content: flex-start;
+      }
+
+      .app-container {
+        padding: 10px 12px;
+        border-radius: 18px;
+        min-height: calc(100dvh - 12px);
+      }
+
+      .top-bar { padding-bottom: 8px; }
+      .badge-grade { font-size: 0.68rem; padding: 3px 7px; }
+      .brand h1 { font-size: 0.98rem; }
+      .icon-btn { padding: 5px 8px; font-size: 0.76rem; border-radius: 10px; }
+      .progress-section { margin: 8px 0 7px; }
+      .progress-meta { font-size: 0.78rem; margin-bottom: 4px; }
+      .progress-track { height: 8px; }
+
+      .mascot-stage {
+        padding: 7px 10px;
+        gap: 10px;
+        margin-bottom: 8px;
+        border-radius: 14px;
+      }
+
+      .owl-wrapper { width: 54px; height: 54px; }
+      .speech-bubble { padding: 6px 10px; border-radius: 12px; }
+      .speech-title { font-size: 0.8rem; margin-bottom: 1px; }
+      .speech-text { font-size: 0.78rem; line-height: 1.3; }
+
+      .question-card { padding: 10px 11px; border-radius: 16px; margin-bottom: 8px; }
+      .question-header-row { margin-bottom: 4px; }
+      .question-tag { font-size: 0.68rem; padding: 2px 8px; }
+      .question-prompt { font-size: 0.82rem; margin-bottom: 6px; }
+      .question-sentence { font-size: 0.98rem; line-height: 1.42; padding: 9px 11px; border-left-width: 4px; border-radius: 11px; }
+
+      .options-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 7px;
+        margin-top: 9px;
+      }
+
+      .option-btn { padding: 8px 10px; border-radius: 12px; font-size: 0.82rem; gap: 8px; }
+      .option-letter { width: 25px; height: 25px; font-size: 0.78rem; border-radius: 7px; }
+
+      .action-row { min-height: 44px; padding-top: 4px; }
+      .primary-btn { width: 100%; padding: 11px 16px; font-size: 0.95rem; border-radius: 13px; }
+      .wait-hint { width: 100%; text-align: center; font-size: 0.78rem; padding: 7px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="app-container">
+    <!-- Üst Menü -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="badge-grade">5. SINIF</span>
+        <h1>Noktalama Macerası</h1>
+      </div>
+      <div class="controls">
+        <button class="icon-btn" id="rules-btn" title="Kısa Kuralları Gör">
+          📖 Kurallar
+        </button>
+        <button class="icon-btn" id="sound-toggle" title="Müziği Değiştir / Kapat">
+          🎵 Müzik 1/3
+        </button>
+      </div>
+    </header>
+
+    <!-- 1. GİRİŞ EKRANI -->
+    <section id="start-screen" class="screen active">
+      <div class="start-hero">
+        <div style="width: 105px; height: 105px; margin: 0 auto;" id="start-owl-holder"></div>
+        <h2>25 Soruluk Noktalama Maratonu</h2>
+        <p>
+          Süre baskısı yok! Virgülün, iki noktanın ve soru işaretinin görevlerini öğrenirken doyasıya eğlen. 
+          Toplam <strong>25 harika soru</strong> seni bekliyor!
+        </p>
+
+        <div class="punctuation-pills">
+          <div class="p-pill comma"><strong>(,)</strong> Virgül</div>
+          <div class="p-pill colon"><strong>(:)</strong> İki Nokta</div>
+          <div class="p-pill question"><strong>(?)</strong> Soru İşareti</div>
+        </div>
+
+        <button class="primary-btn" id="start-btn" style="max-width: 320px; margin: 0 auto; font-size: 1.08rem; padding: 14px 28px;">
+          🚀 Oyuna Başla
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. OYUN / SORU EKRANI -->
+    <section id="quiz-screen" class="screen">
+      <div class="progress-section">
+        <div class="progress-meta">
+          <span id="progress-label">Soru 1 / 25</span>
+          <span id="streak-badge" class="streak-pill">🔥 0'lı Seri</span>
+          <span id="score-label">Doğru: 0</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Baykuş ve Konuşma Balonu -->
+      <div class="mascot-stage">
+        <div class="owl-wrapper" id="quiz-owl-holder"></div>
+        <div class="speech-bubble" id="speech-bubble">
+          <div class="speech-title" id="speech-title">Bilge Baykuş:</div>
+          <div class="speech-text" id="speech-text">
+            Cümleyi dikkatlice oku, doğru seçeneği işaretle!
+          </div>
+        </div>
+      </div>
+
+      <!-- Soru ve Seçenekler -->
+      <div class="question-card">
+        <div class="question-header-row">
+          <span class="question-tag" id="question-topic">Konu</span>
+        </div>
+        <div class="question-prompt" id="question-prompt"></div>
+        <div class="question-sentence" id="question-sentence"></div>
+        <div class="options-grid" id="options-container"></div>
+      </div>
+
+      <!-- Alt Geçiş Alanı -->
+      <div class="action-row">
+        <div class="wait-hint" id="wait-hint">👆 Cevaplamak için şıklardan birine dokun</div>
+        <button class="primary-btn" id="next-btn" style="display: none;">
+          Sonraki Soru ➜
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. SONUÇ EKRANI -->
+    <section id="result-screen" class="screen">
+      <div class="result-box">
+        <div style="width: 96px; height: 96px; margin: 0 auto;" id="result-owl-holder"></div>
+        <h2 id="result-title" style="font-size: 1.55rem; font-weight: 900; margin-top: 6px;">Harika Tamamladın!</h2>
+        <p id="result-subtitle" style="color: var(--text-muted); font-weight: 700; margin-top: 4px; font-size: 0.94rem;"></p>
+
+        <div class="score-circle">
+          <span class="big" id="final-score">0/25</span>
+          <span class="small">Başarı</span>
+        </div>
+
+        <div class="result-stats">
+          <div class="stat-chip" style="color: #047857; background: #ecfdf5; border-color: #a7f3d0;">
+            ✅ Doğru: <span id="stat-correct">0</span>
+          </div>
+          <div class="stat-chip" style="color: #b91c1c; background: #fef2f2; border-color: #fca5a5;">
+            ❌ Yanlış: <span id="stat-wrong">0</span>
+          </div>
+          <div class="stat-chip" style="color: #b45309; background: #fffbeb; border-color: #fde68a;">
+            🏆 Seri: <span id="stat-streak">0</span>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="primary-btn" id="retry-wrong-btn" style="display: none; max-width: 280px;">
+            🔄 Yanlışları Tekrar Çöz
+          </button>
+          <button class="secondary-btn" id="restart-btn">
+            🔁 Yeniden Başlat
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- KURAL KARTI MODALI -->
+  <div class="modal-backdrop" id="rules-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="font-size: 1.25rem; font-weight: 900;">🦉 5. Sınıf Hızlı Kurallar</h3>
+        <button class="icon-btn" id="close-rules-btn">✖ Kapat</button>
+      </div>
+
+      <div class="rule-item" style="background: #ecfdf5; border-color: #a7f3d0; color: #064e3b;">
+        <h4>(,) Virgülün Görevleri</h4>
+        <ul>
+          <li>Eş görevli kelime ve kelime gruplarını ayırır. (Örn: Manavdan elma, armut aldım.)</li>
+          <li>Sıralı cümleleri birbirinden ayırır. (Örn: Eve geldi, ödevlerini yaptı.)</li>
+          <li>Hitap kelimelerinden sonra konur. (Örn: Sevgili Arkadaşım,)</li>
+        </ul>
+      </div>
+
+      <div class="rule-item" style="background: #e0f2fe; border-color: #bae6fd; color: #0369a1;">
+        <h4>(:) İki Noktanın Görevleri</h4>
+        <ul>
+          <li>Kendisinden sonra örnek verilecek cümlenin sonuna konur.</li>
+          <li>Kendisinden sonra açıklama yapılacak cümlenin sonuna konur.</li>
+          <li>Karşılıklı konuşmalarda konuşan kişinin adından sonra konur.</li>
+        </ul>
+      </div>
+
+      <div class="rule-item" style="background: #fffbeb; border-color: #fde68a; color: #78350f;">
+        <h4>(?) Soru İşaretinin Görevleri</h4>
+        <ul>
+          <li>Soru bildiren cümle veya sözlerin sonuna konur.</li>
+          <li>Bilinmeyen yer, tarih veya durumlar için şüpheli durumlarda parantez içinde kullanılır.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 5. SINIF SORU BANKASI (25 SORU)
+    // =========================================================
+    const ALL_QUESTIONS = [
+      {
+        id: 1, topic: "Soru İşareti (?)",
+        prompt: "Parantezle belirtilen yere hangi noktalama işareti gelmelidir?",
+        sentence: "Yarın sinemaya bizimle gelecek misin( ... )",
+        options: ["Nokta (.)", "Soru işareti (?)", "Virgül (,)", "İki nokta (:)"],
+        correctIndex: 1,
+        successMsg: "Harikasın! Soru sorان cümlelerin sonuna soru işareti konur.",
+        explanation: "Doğru cevap <strong>soru işareti (?)</strong> olmalı çünkü bu cümle bir soru bildiriyor."
+      },
+      {
+        id: 2, topic: "Virgül (,)",
+        prompt: "Eş görevli kelimeleri ayırmak için boşluğa ne gelmelidir?",
+        sentence: "Manavdan elma( ... ) armut ve muz aldım.",
+        options: ["Virgül (,)", "Soru işareti (?)", "İki nokta (:)", "Nokta (.)"],
+        correctIndex: 0,
+        successMsg: "Tebrikler! Eş görevli meyveleri virgülle ayırdın.",
+        explanation: "Doğru cevap <strong>virgül (,)</strong> olmalı. Eş görevli sözcükler arasına virgül konur."
+      },
+      {
+        id: 3, topic: "İki Nokta (:)",
+        prompt: "Örnek verilecek bu cümlenin boşluğuna ne gelmelidir?",
+        sentence: "Çantamda şu malzemeler var( ... ) defter, silgi, kalem.",
+        options: ["Virgül (,)", "Soru işareti (?)", "İki nokta (:)", "Nokta (.)"],
+        correctIndex: 2,
+        successMsg: "Süpersin! Açıklama ve örneklerden önce iki nokta kullanılır.",
+        explanation: "Doğru cevap <strong>iki nokta (:)</strong> olmalı çünkü arkasından örnekler sıralanıyor."
+      },
+      {
+        id: 4, topic: "Nokta (.)",
+        prompt: "Tamamlanmış bu cümlenin sonuna hangi işaret gelmelidir?",
+        sentence: "Sınavı kazandığını duyunca çok sevinmiş( ... )",
+        options: ["Soru işareti (?)", "İki nokta (:)", "Virgül (,)", "Nokta (.)"],
+        correctIndex: 3,
+        successMsg: "Harika! Cümle tamamlandığı için sonuna nokta konur.",
+        explanation: "Doğru cevap <strong>nokta (.)</strong> olmalı çünkü yargı tamamlanmıştır."
+      },
+      {
+        id: 5, topic: "Virgül (,)",
+        prompt: "Hitap ve seslenmelerden sonra hangi işaret kullanılır?",
+        sentence: "Eyvah( ... ) cüzdanımı evde unuttum!",
+        options: ["Virgül (,)", "Soru işareti (?)", "İki nokta (:)", "Nokta (.)"],
+        correctIndex: 0,
+        successMsg: "Çok dikkatlisin! Seslenme sözcüklerinden sonra virgül gelir.",
+        explanation: "Doğru cevap <strong>virgül (,)</strong> olmalı."
+      },
+      {
+        id: 6, topic: "Soru İşareti (?)",
+        prompt: "Cümlenin sonundaki boşluğa hangi işaret gelmelidir?",
+        sentence: "Hangi takımın maçını izlemekten hoşlanırsın( ... )",
+        options: ["Nokta (.)", "İki nokta (:)", "Virgül (,)", "Soru işareti (?)"],
+        correctIndex: 3,
+        successMsg: "Tebrikler! Soru bildiren bir cümle.",
+        explanation: "Doğru cevap <strong>soru işareti (?)</strong> olmalıdır."
+      },
+      {
+        id: 7, topic: "Virgül (,)",
+        prompt: "Eş görevli kelimeleri ayıran bu cümledeki işaretin görevi nedir?",
+        sentence: "Bahçeye renk renk çiçekler diktik: gül( ... ) lale, menekşe.",
+        options: ["Soru sormak", "Eş görevli kelimeleri ayırmak", "Konuşma çizgisi belirtmek", "Sıralı cümleleri ayırmak"],
+        correctIndex: 1,
+        successMsg: "Bravo! Eş görevli çiçek adlarını ayırıyor.",
+        explanation: "Doğru cevap <strong>Eş görevli kelimeleri ayırmak</strong> seçeneğidir."
+      },
+      {
+        id: 8, topic: "İki Nokta (:)",
+        prompt: "Karşılıklı konuşmalardan önce hangi işaret konur?",
+        sentence: "Annesi çocuğa seslendi( ... ) \"Lütfen ellerini yıka!\"",
+        options: ["Virgül (,)", "Soru işareti (?)", "İki nokta (:)", "Nokta (.)"],
+        correctIndex: 2,
+        successMsg: "Muhteşem! Konuşma veya alıntıdan önce iki nokta gelir.",
+        explanation: "Doğru cevap <strong>iki nokta (:)</strong> olmalıdır."
+      },
+      {
+        id: 9, topic: "İki Nokta (:)",
+        prompt: "Matematiksel işlem veya açıklamalarda boşluğa ne gelir?",
+        sentence: "Öğretmenimiz tahtaya şu soruyu yazdı( ... ) 5 x 4 = ?",
+        options: ["İki nokta (:)", "Virgül (,)", "Soru işareti (?)", "Nokta (.)"],
+        correctIndex: 0,
+        successMsg: "Harikasın! Örnek veya soru verilmeden önce iki nokta konur.",
+        explanation: "Doğru cevap <strong>iki nokta (:)</strong> olmalıdır."
+      },
+      {
+        id: 10, topic: "Soru İşareti (?)",
+        prompt: "Bu cümlenin sonuna ne gelmelidir?",
+        sentence: "Nasıl bir evde yaşamak istersin( ... )",
+        options: ["Virgül (,)", "İki nokta (:)", "Soru işareti (?)", "Nokta (.)"],
+        correctIndex: 2,
+        successMsg: "Süpersin! Soru anlamı taşıyor.",
+        explanation: "Doğru cevap <strong>soru işareti (?)</strong> olmalıdır."
+      },
+      {
+        id: 11, topic: "Virgül (,)",
+        prompt: "Boş bırakılan yere hangi noktalama işareti gelmelidir?",
+        sentence: "Bahçeye elma( ... ) armut ve şeftali fidanı diktik.",
+        options: ["Virgül (,)", "Soru işareti (?)", "İki nokta (:)", "Nokta (.)"],
+        correctIndex: 0,
+        successMsg: "Çok iyi! Meyveleri virgülle ayırdın.",
+        explanation: "Doğru cevap <strong>virgül (,)</strong> olmalıdır."
+      },
+      {
+        id: 12, topic: "Soru İşareti (?)",
+        prompt: "İçinde soru eki olan bu cümlenin sonuna ne gelir?",
+        sentence: "Yarın bize gelecekmisiniz( ... )",
+        options: ["Virgül (,)", "İki nokta (:)", "Soru işareti (?)", "Nokta (.)"],
+        correctIndex: 2,
+        successMsg: "Doğru! 'misiniz' soru eki cümleye soru anlamı katmış.",
+        explanation: "Doğru cevap <strong>soru işareti (?)</strong> olmalıdır."
+      },
+      {
+        id: 13, topic: "İki Nokta (:)",
+        prompt: "Açıklama yapılacak bu cümlenin boşluğuna ne gelmelidir?",
+        sentence: "Hayvanlardan en çok sevdiklerim şunlardır( ... ) kedi, köpek ve kuş.",
+        options: ["Virgül (,)", "Nokta (.)", "İki nokta (:)", "Soru işareti (?)"],
+        correctIndex: 2,
+        successMsg: "Tebrikler! Örnekler başlamadan önce iki nokta konur.",
+        explanation: "Doğru cevap <strong>iki nokta (:)</strong> olmalıdır."
+      },
+      {
+        id: 14, topic: "Virgül (,)",
+        prompt: "Sıralı cümleleri birbirinden ayırmak için araya ne konur?",
+        sentence: "Umudumu hiç kaybetmedim( ... ) daima çalıştım.",
+        options: ["Virgül (,)", "İki nokta (:)", "Soru işareti (?)", "Nokta (.)"],
+        correctIndex: 0,
+        successMsg: "Harika! İki ayrı cümleyi virgülle sıraladın.",
+        explanation: "Doğru cevap <strong>virgül (,)</strong> olmalıdır."
+      },
+      {
+        id: 15, topic: "Soru İşareti (?)",
+        prompt: "Merak edilen bir konuyu soran bu cümlenin sonuna ne gelir?",
+        sentence: "Acaba bu sorunun cevabı nedir( ... )",
+        options: ["Nokta (.)", "Soru işareti (?)", "Virgül (,)", "İki nokta (:)"],
+        correctIndex: 1,
+        successMsg: "Tam isabet! Soru soruluyor.",
+        explanation: "Doğru cevap <strong>soru işareti (?)</strong> olmalıdır."
+      },
+      {
+        id: 16, topic: "İki Nokta (:)",
+        prompt: "Bu cümlede iki nokta neden kullanılmıştır?",
+        sentence: "Matematik dersinde öğrendiğimiz şekiller şunlardır: üçgen, kare, daire.",
+        options: ["Soru sormak için", "Örnek verileceği için", "Hitap etmek için", "Bitmiş cümlenin sonuna gelmek için"],
+        correctIndex: 1,
+        successMsg: "Harika! Şekillere örnek veriliyor.",
+        explanation: "Doğru cevap <strong>Örnek verileceği için</strong> seçeneğidir."
+      },
+      {
+        id: 17, topic: "İki Nokta (:)",
+        prompt: "Konuşma çizgisinden önceki boşluğa ne gelmelidir?",
+        sentence: "Bilge Baykuş söze başladı( ... ) \"Dinleyin çocuklar!\"",
+        options: ["Virgül (,)", "İki nokta (:)", "Soru işareti (?)", "Nokta (.)"],
+        correctIndex: 1,
+        successMsg: "Süpersin! Alıntı sözden önce iki nokta gelir.",
+        explanation: "Doğru cevap <strong>iki nokta (:)</strong> olmalıdır."
+      },
+      {
+        id: 18, topic: "Virgül (,)",
+        prompt: "Boş bırakılan yere hangi noktalama işareti gelmelidir?",
+        sentence: "Ahmet( ... ) Mehmet ve Ali oyun oynuyor.",
+        options: ["Soru işareti (?)", "İki nokta (:)", "Virgül (,)", "Nokta (.)"],
+        correctIndex: 2,
+        successMsg: "Tebrikler! Kişi isimleri virgülle ayrılmış.",
+        explanation: "Doğru cevap <strong>virgül (,)</strong> olmalıdır."
+      },
+      {
+        id: 19, topic: "Soru İşareti (?)",
+        prompt: "Cümlenin sonundaki boşluğa ne gelmelidir?",
+        sentence: "Bu hediyeyi bana sen mi aldın( ... )",
+        options: ["Nokta (.)", "İki nokta (:)", "Soru işareti (?)", "Virgül (,)"],
+        correctIndex: 2,
+        successMsg: "Çok iyi! 'mi' soru eki kullanılmış.",
+        explanation: "Doğru cevap <strong>soru işareti (?)</strong> olmalıdır."
+      },
+      {
+        id: 20, topic: "İki Nokta (:)",
+        prompt: "Açıklama yapılacak yere hangi işaret gelmelidir?",
+        sentence: "Dolapta eksik olan meyveler( ... ) elma, muz, çilek.",
+        options: ["İki nokta (:)", "Virgül (,)", "Soru işareti (?)", "Nokta (.)"],
+        correctIndex: 0,
+        successMsg: "Bravo! Eksik meyveler sıralanıyor.",
+        explanation: "Doğru cevap <strong>iki nokta (:)</strong> olmalıdır."
+      },
+      {
+        id: 21, topic: "Virgül (,)",
+        prompt: "Mektuplarda hitap sözcüğünden sonra hangi işaret kullanılır?",
+        sentence: "Sevgili Arkadaşım( ... )",
+        options: ["İki nokta (:)", "Soru işareti (?)", "Virgül (,)", "Nokta (.)"],
+        correctIndex: 2,
+        successMsg: "Harika! Hitaplardan sonra virgül konur.",
+        explanation: "Doğru cevap <strong>virgül (,)</strong> olmalıdır."
+      },
+      {
+        id: 22, topic: "Soru İşareti (?)",
+        prompt: "Zaman soran bu cümlenin sonuna ne konmalıdır?",
+        sentence: "Saat kaçta buluşacağız( ... )",
+        options: ["Virgül (,)", "Soru işareti (?)", "İki nokta (:)", "Nokta (.)"],
+        correctIndex: 1,
+        successMsg: "Tebrikler! Soru anlamı var.",
+        explanation: "Doğru cevap <strong>soru işareti (?)</strong> olmalıdır."
+      },
+      {
+        id: 23, topic: "Virgül (,)",
+        prompt: "Eş görevli kelimeleri ayırmak için boşluğa ne gelmelidir?",
+        sentence: "Manavdan domates, salatalık( ... ) biber aldık.",
+        options: ["Soru işareti (?)", "İki nokta (:)", "Virgül (,)", "Nokta (.)"],
+        correctIndex: 2,
+        successMsg: "Süpersin! Sebzeler virgülle ayrıldı.",
+        explanation: "Doğru cevap <strong>virgül (,)</strong> olmalıdır."
+      },
+      {
+        id: 24, topic: "İki Nokta (:)",
+        prompt: "Bu cümlede iki noktanın görevi nedir?",
+        sentence: "Şarkıda geçen renkler şunlardı: kırmızı, yeşil, mavi.",
+        options: ["Soru bildirmek", "Kendisinden sonra örnek vermek", "Satır başı yapmak", "Eş görevli kelimeleri ayırmak"],
+        correctIndex: 1,
+        successMsg: "Mükemmel! Renklere örnek veriliyor.",
+        explanation: "Doğru cevap <strong>Kendisinden sonra örnek vermek</strong> seçeneğidir."
+      },
+      {
+        id: 25, topic: "Soru İşareti (?)",
+        prompt: "Cümlenin sonuna hangi işaret konmalıdır?",
+        sentence: "Yarın pikniğe gelecek misin( ... )",
+        options: ["Nokta (.)", "Virgül (,)", "İki nokta (:)", "Soru işareti (?)"],
+        correctIndex: 3,
+        successMsg: "Harika bitirdin! Soru anlamı taşıyor.",
+        explanation: "Doğru cevap <strong>soru işareti (?)</strong> olmalıdır."
+      }
+    ];
+
+    const PRAISES = [
+      "Harikasın! Tam isabet! 🌟",
+      "Tebrikler, çok iyi gidiyorsun! 🎉",
+      "Bilge Baykuş seninle gurur duyuyor! 🦉",
+      "Müthiş bir dikkat! Doğru cevap! ✨",
+      "Süpersin, kuralı hemen yakaladın! 👏"
+    ];
+
+    // =========================================================
+    // SVG BAYKUŞ OLUŞTURUCU
+    // =========================================================
+    function getOwlSVG(mood = "idle") {
+      let eyes = `
+        <circle cx="40" cy="48" r="10" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+        <circle cx="60" cy="48" r="10" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+        <circle cx="42" cy="48" r="4.5" fill="#1e293b"/>
+        <circle cx="58" cy="48" r="4.5" fill="#1e293b"/>
+        <circle cx="43.5" cy="46.5" r="1.5" fill="#ffffff"/>
+        <circle cx="59.5" cy="46.5" r="1.5" fill="#ffffff"/>
+      `;
+      let extra = "";
+      let animClass = "owl-idle";
+
+      if (mood === "happy") {
+        animClass = "owl-happy";
+        eyes = `
+          <circle cx="40" cy="48" r="10" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+          <circle cx="60" cy="48" r="10" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+          <path d="M35 49 Q40 42 45 49" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M55 49 Q60 42 65 49" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+        `;
+        extra = `
+          <circle cx="30" cy="57" r="4" fill="#fda4af" opacity="0.75"/>
+          <circle cx="70" cy="57" r="4" fill="#fda4af" opacity="0.75"/>
+          <text x="8" y="25" font-size="16">✨</text>
+          <text x="80" y="25" font-size="16">⭐</text>
+        `;
+      } else if (mood === "sad") {
+        animClass = "owl-sad";
+        eyes = `
+          <circle cx="40" cy="48" r="10" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+          <circle cx="60" cy="48" r="10" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+          <circle cx="40" cy="50" r="4" fill="#1e293b"/>
+          <circle cx="60" cy="50" r="4" fill="#1e293b"/>
+          <path d="M32 38 L46 42" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M68 38 L54 42" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+        `;
+        extra = `<path d="M68 56 Q72 64 67 66 Q63 64 68 56" fill="#60a5fa"/>`;
+      }
+
+      return `
+        <svg id="owl-svg" class="${animClass}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="24,34 20,16 38,26" fill="#0984e3" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="76,34 80,16 62,26" fill="#0984e3" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+          <ellipse cx="50" cy="56" rx="30" ry="33" fill="#74b9ff" stroke="#1e293b" stroke-width="2.5"/>
+          <ellipse cx="50" cy="68" rx="18" ry="18" fill="#e0f2fe"/>
+          <path d="M43 66 Q46 69 49 66 M51 66 Q54 69 57 66 M47 73 Q50 76 53 73" fill="none" stroke="#0984e3" stroke-width="2" stroke-linecap="round"/>
+          <path d="M20 53 Q12 67 24 77" fill="#0984e3" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M80 53 Q88 67 76 77" fill="#0984e3" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+          ${eyes}
+          <polygon points="46,54 54,54 50,62" fill="#f59e0b" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M38 88 L35 94 M41 88 L41 94 M44 88 L47 94" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M56 88 L53 94 M59 88 L59 94 M62 88 L65 94" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+          ${extra}
+        </svg>
+      `;
+    }
+
+    // =========================================================
+    // 3 FARKLI SAKİN VE DÜZENLİ MÜZİK MOTORU
+    // =========================================================
+    let audioCtx = null;
+    let musicMode = 1; // 1: Müzik 1, 2: Müzik 2, 3: Müzik 3, 4: Kapalı
+    let bgmInterval = null;
+    let stepIndex = 0;
+
+    // Müzik 1: Neşeli ve Akıcı Melodi
+    const melody1 = [523.25, 0, 659.25, 0, 783.99, 0, 659.25, 0, 880.00, 0, 783.99, 0, 659.25, 0, 523.25, 0];
+    const bass1   = [130.81, 0, 130.81, 0, 196.00, 0, 196.00, 0, 220.00, 0, 220.00, 0, 130.81, 0, 130.81, 0];
+
+    // Müzik 2: Huzurlu ve Oyun Havası
+    const melody2 = [392.00, 493.88, 587.33, 493.88, 440.00, 523.25, 659.25, 523.25, 392.00, 493.88, 587.33, 659.25, 783.99, 0, 587.33, 0];
+    const bass2   = [196.00, 0, 196.00, 0, 220.00, 0, 220.00, 0, 174.61, 0, 174.61, 0, 130.81, 0, 130.81, 0];
+
+    // Müzik 3: Eğlenceli Zıplayan Notalar
+    const melody3 = [440.00, 554.37, 659.25, 880.00, 659.25, 554.37, 440.00, 329.63, 440.00, 554.37, 659.25, 783.99, 659.25, 554.37, 440.00, 0];
+    const bass3   = [220.00, 0, 220.00, 0, 164.81, 0, 164.81, 0, 220.00, 0, 220.00, 0, 130.81, 0, 130.81, 0];
+
+    function initAudio() {
+      try {
+        if (!audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) audioCtx = new AudioContext();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+      } catch (e) {}
+    }
+
+    function playTone(freq, type, peakGain, duration) {
+      if (!audioCtx || freq === 0) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0005, now + duration);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.03);
+    }
+
+    function startBackgroundMusic() {
+      initAudio();
+      if (bgmInterval) clearInterval(bgmInterval);
+      if (musicMode === 4 || !audioCtx) return;
+
+      bgmInterval = setInterval(() => {
+        if (musicMode === 4 || !audioCtx || audioCtx.state !== "running") return;
+        const step = stepIndex % 16;
+        stepIndex++;
+
+        let mTable = melody1, bTable = bass1;
+        if (musicMode === 2) { mTable = melody2; bTable = bass2; }
+        else if (musicMode === 3) { mTable = melody3; bTable = bass3; }
+
+        if (mTable[step] > 0) {
+          playTone(mTable[step], "triangle", 0.03, 0.28);
+        }
+        if (bTable[step] > 0) {
+          playTone(bTable[step], "sine", 0.025, 0.28);
+        }
+      }, 300); // Daha sakin, rahat bir tempo (hızlı değil)
+    }
+
+    function playSFX(type) {
+      if (musicMode === 4) return;
+      initAudio();
+      if (!audioCtx) return;
+
+      const now = audioCtx.currentTime;
+      if (type === "correct") {
+        [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now + i * 0.06);
+          gain.gain.setValueAtTime(0.1, now + i * 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.2);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.06);
+          osc.stop(now + i * 0.06 + 0.22);
+        });
+      } else if (type === "wrong") {
+        [240, 185].forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + i * 0.13);
+          gain.gain.setValueAtTime(0.1, now + i * 0.13);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.13 + 0.22);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.13);
+          osc.stop(now + i * 0.13 + 0.24);
+        });
+      }
+    }
+
+    // =========================================================
+    // KONFETİ EFEKTİ
+    // =========================================================
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#0984e3", "#00b894", "#f59e0b", "#10b981", "#ef4444"];
+      const pieces = Array.from({ length: 50 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 100,
+        size: 6 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: 3 + Math.random() * 4,
+        speedX: (Math.random() - 0.5) * 4,
+        rot: Math.random() * 360
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.rot += 5;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 90) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      draw();
+    }
+
+    // =========================================================
+    // OYUN AKIŞI
+    // =========================================================
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let correctCount = 0;
+    let wrongQuestions = [];
+    let streak = 0;
+    let maxStreak = 0;
+
+    const startScreen = document.getElementById("start-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultScreen = document.getElementById("result-screen");
+
+    document.getElementById("start-owl-holder").innerHTML = getOwlSVG("idle");
+    document.getElementById("result-owl-holder").innerHTML = getOwlSVG("happy");
+
+    function showScreen(screenEl) {
+      [startScreen, quizScreen, resultScreen].forEach(s => s.classList.remove("active"));
+      screenEl.classList.add("active");
+    }
+
+    function startQuiz(questionSet) {
+      currentQuestions = [...questionSet];
+      currentIndex = 0;
+      correctCount = 0;
+      wrongQuestions = [];
+      streak = 0;
+      maxStreak = 0;
+      showScreen(quizScreen);
+      startBackgroundMusic();
+      renderQuestion();
+    }
+
+    function formatSentenceHTML(raw) {
+      return raw.replace("( ... )", '<span style="border-bottom: 2px dashed #0984e3; padding: 0 12px; color: #0984e3;">____</span>');
+    }
+
+    function renderQuestion() {
+      const q = currentQuestions[currentIndex];
+      const total = currentQuestions.length;
+
+      document.getElementById("progress-label").textContent = `Soru ${currentIndex + 1} / ${total}`;
+      document.getElementById("score-label").textContent = `Doğru: ${correctCount}`;
+      document.getElementById("progress-fill").style.width = `${(currentIndex / total) * 100}%`;
+
+      const streakBadge = document.getElementById("streak-badge");
+      if (streak >= 2) {
+        streakBadge.textContent = `🔥 ${streak}'li Seri`;
+        streakBadge.classList.add("visible");
+      } else {
+        streakBadge.classList.remove("visible");
+      }
+
+      document.getElementById("quiz-owl-holder").innerHTML = getOwlSVG("idle");
+      const bubble = document.getElementById("speech-bubble");
+      bubble.className = "speech-bubble";
+      document.getElementById("speech-title").textContent = "Bilge Baykuş:";
+      document.getElementById("speech-text").textContent = "Cümleyi oku, boşluğa hangi noktalama işareti gelmeli?";
+
+      const topicBadge = document.getElementById("question-topic");
+      topicBadge.textContent = q.topic;
+
+      document.getElementById("question-prompt").innerHTML = q.prompt;
+      document.getElementById("question-sentence").innerHTML = formatSentenceHTML(q.sentence);
+
+      const optionsContainer = document.getElementById("options-container");
+      optionsContainer.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.dataset.index = idx;
+        btn.innerHTML = `
+          <span class="option-letter">${letters[idx]}</span>
+          <span>${opt}</span>
+        `;
+        btn.addEventListener("click", () => handleAnswer(idx, btn));
+        optionsContainer.appendChild(btn);
+      });
+
+      document.getElementById("wait-hint").style.display = "block";
+      document.getElementById("next-btn").style.display = "none";
+    }
+
+    function handleAnswer(selectedIndex, clickedBtn) {
+      const q = currentQuestions[currentIndex];
+      const allBtns = document.querySelectorAll(".option-btn");
+      allBtns.forEach(b => (b.disabled = true));
+
+      const bubble = document.getElementById("speech-bubble");
+      const speechTitle = document.getElementById("speech-title");
+      const speechText = document.getElementById("speech-text");
+      const owlHolder = document.getElementById("quiz-owl-holder");
+
+      if (selectedIndex === q.correctIndex) {
+        clickedBtn.classList.add("correct");
+        correctCount++;
+        streak++;
+        if (streak > maxStreak) maxStreak = streak;
+
+        playSFX("correct");
+        owlHolder.innerHTML = getOwlSVG("happy");
+        bubble.className = "speech-bubble correct-bubble";
+        speechTitle.textContent = PRAISES[Math.floor(Math.random() * PRAISES.length)];
+        speechText.innerHTML = q.successMsg;
+
+        if (streak >= 3) launchConfetti();
+      } else {
+        clickedBtn.classList.add("wrong");
+        allBtns[q.correctIndex].classList.add("correct");
+        wrongQuestions.push(q);
+        streak = 0;
+
+        playSFX("wrong");
+        owlHolder.innerHTML = getOwlSVG("sad");
+        bubble.className = "speech-bubble wrong-bubble";
+        speechTitle.textContent = "Üzülme, birlikte öğrenelim!";
+        speechText.innerHTML = q.explanation;
+      }
+
+      document.getElementById("score-label").textContent = `Doğru: ${correctCount}`;
+      document.getElementById("progress-fill").style.width = `${((currentIndex + 1) / currentQuestions.length) * 100}%`;
+
+      const streakBadge = document.getElementById("streak-badge");
+      if (streak >= 2) {
+        streakBadge.textContent = `🔥 ${streak}'li Seri`;
+        streakBadge.classList.add("visible");
+      } else {
+        streakBadge.classList.remove("visible");
+      }
+
+      document.getElementById("wait-hint").style.display = "none";
+      const nextBtn = document.getElementById("next-btn");
+      nextBtn.style.display = "inline-flex";
+      nextBtn.textContent = currentIndex === currentQuestions.length - 1 ? "Sonucu Gör 🏁" : "Sonraki Soru ➜";
+    }
+
+    function showResult() {
+      showScreen(resultScreen);
+      const total = currentQuestions.length;
+      const wrongCount = total - correctCount;
+
+      document.getElementById("final-score").textContent = `${correctCount}/${total}`;
+      document.getElementById("stat-correct").textContent = correctCount;
+      document.getElementById("stat-wrong").textContent = wrongCount;
+      document.getElementById("stat-streak").textContent = maxStreak;
+
+      const ratio = correctCount / total;
+      const titleEl = document.getElementById("result-title");
+      const subEl = document.getElementById("result-subtitle");
+      const owlHolder = document.getElementById("result-owl-holder");
+
+      if (ratio === 1) {
+        titleEl.textContent = "Kusursuz! Tam Puan! 🏆";
+        subEl.textContent = "Virgül, iki nokta ve soru işaretini çok iyi kavramışsın!";
+        owlHolder.innerHTML = getOwlSVG("happy");
+        launchConfetti();
+      } else if (ratio >= 0.75) {
+        titleEl.textContent = "Çok İyi İş Çıkardın! 🌟";
+        subEl.textContent = "Harika bir performans! Küçük hataları da hemen kapatabilirsin.";
+        owlHolder.innerHTML = getOwlSVG("happy");
+        launchConfetti();
+      } else {
+        titleEl.textContent = "Güzel Bir Başlangıç! 💪";
+        subEl.textContent = "Yanlış yaptığın soruları tekrar çözerek kuralları pekiştirebilirsin.";
+        owlHolder.innerHTML = getOwlSVG("idle");
+      }
+
+      const retryWrongBtn = document.getElementById("retry-wrong-btn");
+      retryWrongBtn.style.display = wrongQuestions.length > 0 ? "inline-flex" : "none";
+    }
+
+    document.getElementById("start-btn").addEventListener("click", () => startQuiz(ALL_QUESTIONS));
+
+    document.getElementById("next-btn").addEventListener("click", () => {
+      currentIndex++;
+      if (currentIndex < currentQuestions.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    });
+
+    document.getElementById("restart-btn").addEventListener("click", () => startQuiz(ALL_QUESTIONS));
+    document.getElementById("retry-wrong-btn").addEventListener("click", () => startQuiz(wrongQuestions));
+
+    // Müzik Değiştirme ve Kapatma Butonu Mantığı
+    const soundBtn = document.getElementById("sound-toggle");
+    soundBtn.addEventListener("click", () => {
+      musicMode++;
+      if (musicMode > 4) musicMode = 1;
+
+      if (musicMode === 1) {
+        soundBtn.textContent = "🎵 Müzik 1/3";
+        soundBtn.classList.remove("muted");
+        startBackgroundMusic();
+      } else if (musicMode === 2) {
+        soundBtn.textContent = "🎶 Müzik 2/3";
+        soundBtn.classList.remove("muted");
+        startBackgroundMusic();
+      } else if (musicMode === 3) {
+        soundBtn.textContent = "🎧 Müzik 3/3";
+        soundBtn.classList.remove("muted");
+        startBackgroundMusic();
+      } else if (musicMode === 4) {
+        soundBtn.textContent = "🔇 Kapalı";
+        soundBtn.classList.add("muted");
+        if (bgmInterval) clearInterval(bgmInterval);
+      }
+    });
+
+    const rulesModal = document.getElementById("rules-modal");
+    document.getElementById("rules-btn").addEventListener("click", () => rulesModal.classList.add("open"));
+    document.getElementById("close-rules-btn").addEventListener("click", () => rulesModal.classList.remove("open"));
+    rulesModal.addEventListener("click", (e) => {
+      if (e.target === rulesModal) rulesModal.classList.remove("open");
+    });
+  </script>
+</body>
+</html>
